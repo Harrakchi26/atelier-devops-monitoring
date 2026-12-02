@@ -12,3 +12,12 @@ services:
     image: mongo:7
     ports:
       - "27017:27017"
+
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    depends_on:
+      - app
