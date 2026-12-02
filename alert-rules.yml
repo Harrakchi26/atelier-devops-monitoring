@@ -1,0 +1,18 @@
+groups:
+  - name: api-alerts
+    rules:
+      - alert: ServiceDown
+        expr: up{job="node-app"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "L'API Node.js ne repond plus"
+
+      - alert: HighErrorRate
+        expr: sum(rate(http_errors_total[1m])) / sum(rate(http_requests_total[1m])) > 0.3
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Plus de 30% de reponses en erreur"
